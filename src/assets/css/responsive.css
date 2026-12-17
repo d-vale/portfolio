@@ -41,7 +41,7 @@ Version      : 1.0
         padding: 50px;
     }
 
-    .about-content-part h2 {
+    .about-content-part h1, .about-content-part h2 {
         font-size: 40px;
         line-height: 54px;
     }
@@ -126,7 +126,7 @@ Version      : 1.0
         margin-bottom: 30px;
     }
 
-    .section-title h2 {
+    .section-title h1, .section-title h2 {
         font-size: 30px;
     }
 
@@ -201,14 +201,14 @@ Version      : 1.0
     }
 
 
-    .about-content-part h2 {
+    .about-content-part h1, .about-content-part h2 {
         font-size: 30px;
         line-height: 40px;
         margin-bottom: 20px;
         margin-top: 30px;
     }
 
-    .section-title h2 {
+    .section-title h1, .section-title h2 {
         font-size: 30px;
     }
 
@@ -770,7 +770,7 @@ Version      : 1.0
 }
 
 @media only screen and (min-width: 1400px) {
-    .error-content .section-title h2 {
+    .error-content .section-title h1, .error-content .section-title h2 {
         font-size: 55px;
     }
 }

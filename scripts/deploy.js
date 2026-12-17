@@ -1,74 +1,148 @@
 const ftp = require("basic-ftp");
 const path = require("path");
 const fs = require("fs");
-require('dotenv').config();
+require("dotenv").config();
+
+// Usage :
+//   npm run deploy                     build + upload (FTPS)
+//   node scripts/deploy.js --prune     upload + liste les fichiers distants obsolètes (simulation)
+//   node scripts/deploy.js --prune --yes   upload + supprime réellement ces fichiers
+//   FTP_INSECURE=1 node scripts/deploy.js  repli FTP en clair (déconseillé)
+const args = process.argv.slice(2);
+const PRUNE = args.includes("--prune");
+const CONFIRM = args.includes("--yes");
+const INSECURE = process.env.FTP_INSECURE === "1";
+
+// Jamais supprimés côté serveur, même s'ils n'existent pas dans out/
+// (certificats/validations, vérifications Search Console/Bing, etc.)
+const PROTECTED = [
+    /^\.well-known(\/|$)/,
+    /^google[0-9a-f]+\.html$/,
+    /^BingSiteAuth\.xml$/,
+    /^\.ftpquota$/,
+    /^\.user\.ini$/, // configuration PHP de l'hébergement
+    /^\.infomaniak/, // page de maintenance Infomaniak
+];
+
+const localRoot = path.join(__dirname, "../out");
 
 async function deploy() {
+    const { FTP_HOST, FTP_USER, FTP_PASSWORD, FTP_REMOTE_PATH } = process.env;
+    if (!FTP_HOST || !FTP_USER || !FTP_PASSWORD || !FTP_REMOTE_PATH) {
+        console.error("❌ Variables FTP_HOST, FTP_USER, FTP_PASSWORD et FTP_REMOTE_PATH requises dans .env");
+        process.exit(1);
+    }
+    if (!fs.existsSync(localRoot)) {
+        console.error("❌ Dossier out/ introuvable : lancez d'abord le build.");
+        process.exit(1);
+    }
+
     const client = new ftp.Client();
-    client.ftp.verbose = false; // Mettre à true pour debug
+    client.ftp.verbose = false;
 
     try {
-        console.log('🚀 Démarrage du déploiement sur Infomaniak...\n');
-        console.log(`📡 Serveur: ${process.env.FTP_HOST}`);
-        console.log(`👤 Utilisateur: ${process.env.FTP_USER}`);
-        console.log(`📁 Dossier distant: ${process.env.FTP_REMOTE_PATH}\n`);
+        console.log("🚀 Déploiement sur Infomaniak");
+        console.log(`📡 ${FTP_HOST} → ${FTP_REMOTE_PATH} (${INSECURE ? "FTP en clair ⚠️" : "FTPS chiffré"})\n`);
 
-        // Connexion
-        console.log('🔐 Connexion au serveur FTP...');
         await client.access({
-            host: process.env.FTP_HOST,
-            user: process.env.FTP_USER,
-            password: process.env.FTP_PASSWORD,
-            secure: false,
-            port: 21
+            host: FTP_HOST,
+            user: FTP_USER,
+            password: FTP_PASSWORD,
+            port: 21,
+            // FTPS explicite (AUTH TLS) : identifiants et fichiers chiffrés
+            secure: !INSECURE,
+            secureOptions: INSECURE ? undefined : { servername: FTP_HOST },
         });
+        console.log("✓ Connecté\n");
 
-        console.log('✓ Connecté avec succès!\n');
+        const localFiles = new Set();
+        await uploadDirectory(client, localRoot, FTP_REMOTE_PATH, "", localFiles);
+        console.log(`\n✅ ${localFiles.size} fichiers envoyés`);
 
-        // Upload du dossier out/
-        const localDir = path.join(__dirname, '../out');
-        const remoteDir = process.env.FTP_REMOTE_PATH;
+        if (PRUNE) {
+            await prune(client, FTP_REMOTE_PATH, localFiles);
+        }
 
-        console.log('📤 Upload des fichiers en cours...\n');
-
-        await uploadDirectory(client, localDir, remoteDir);
-
-        console.log('\n✅ Déploiement terminé avec succès!');
-        console.log('🌐 Votre site est maintenant en ligne!\n');
-
+        console.log("🌐 Site en ligne : https://dvale.ch\n");
     } catch (err) {
-        console.error('\n❌ Erreur lors du déploiement:');
+        console.error("\n❌ Erreur lors du déploiement :");
         console.error(err);
-        process.exit(1);
+        if (!INSECURE) {
+            console.error("\nSi l'erreur vient de TLS, vérifiez que FTPS est actif pour ce compte dans le Manager Infomaniak.");
+        }
+        process.exitCode = 1;
     } finally {
         client.close();
     }
 }
 
-async function uploadDirectory(client, localDir, remoteDir) {
-    const files = fs.readdirSync(localDir);
+async function uploadDirectory(client, localDir, remoteDir, relDir, localFiles) {
+    await client.ensureDir(remoteDir);
+    for (const name of fs.readdirSync(localDir)) {
+        if (name === ".DS_Store") continue;
+        const localPath = path.join(localDir, name);
+        const remotePath = path.posix.join(remoteDir, name);
+        const rel = relDir ? `${relDir}/${name}` : name;
 
-    for (const file of files) {
-        const localPath = path.join(localDir, file);
-        const remotePath = path.posix.join(remoteDir, file);
-        const stat = fs.statSync(localPath);
-
-        if (stat.isDirectory()) {
-            // Créer le dossier distant
-            try {
-                await client.ensureDir(remotePath);
-            } catch (err) {
-                // Le dossier existe peut-être déjà
-            }
-            // Upload récursif
-            await uploadDirectory(client, localPath, remotePath);
+        if (fs.statSync(localPath).isDirectory()) {
+            await uploadDirectory(client, localPath, remotePath, rel, localFiles);
         } else {
-            // Upload du fichier
-            console.log(`📤 ${remotePath}`);
             await client.uploadFrom(localPath, remotePath);
-            console.log(`   ✓ ${file}`);
+            localFiles.add(rel);
+            console.log(`   ✓ ${rel}`);
         }
     }
+}
+
+// Liste récursive des fichiers distants (chemins relatifs à la racine du site)
+async function listRemote(client, remoteDir, relDir, out, dirs) {
+    for (const item of await client.list(remoteDir)) {
+        if (item.name === "." || item.name === "..") continue;
+        const rel = relDir ? `${relDir}/${item.name}` : item.name;
+        if (PROTECTED.some((re) => re.test(rel))) continue;
+        if (item.isDirectory) {
+            dirs.push(rel);
+            await listRemote(client, path.posix.join(remoteDir, item.name), rel, out, dirs);
+        } else {
+            out.push(rel);
+        }
+    }
+    return out;
+}
+
+async function prune(client, remoteRoot, localFiles) {
+    console.log("\n🧹 Recherche des fichiers distants absents du build...");
+    const dirs = [];
+    const stale = (await listRemote(client, remoteRoot, "", [], dirs)).filter((rel) => !localFiles.has(rel));
+
+    if (stale.length === 0) {
+        console.log("   Rien à supprimer.");
+        return;
+    }
+
+    stale.forEach((rel) => console.log(`   ${CONFIRM ? "🗑 " : "·"} ${rel}`));
+    if (!CONFIRM) {
+        console.log(`\n   ${stale.length} fichier(s) obsolète(s). Simulation uniquement :`);
+        console.log("   relancez avec --prune --yes pour les supprimer.");
+        return;
+    }
+
+    for (const rel of stale) {
+        await client.remove(path.posix.join(remoteRoot, rel));
+    }
+    console.log(`\n   ${stale.length} fichier(s) supprimé(s).`);
+
+    // Dossiers devenus vides (ex. anciennes routes), du plus profond au moins profond
+    const byDepth = dirs.sort((a, b) => b.split("/").length - a.split("/").length);
+    let removedDirs = 0;
+    for (const rel of byDepth) {
+        const remote = path.posix.join(remoteRoot, rel);
+        if ((await client.list(remote)).filter((i) => i.name !== "." && i.name !== "..").length === 0) {
+            await client.removeEmptyDir(remote);
+            removedDirs++;
+        }
+    }
+    if (removedDirs) console.log(`   ${removedDirs} dossier(s) vide(s) supprimé(s).`);
 }
 
 deploy();

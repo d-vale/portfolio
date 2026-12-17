@@ -12,7 +12,7 @@ import { projectsData } from "@/utlits/data/projectData";
 const categoriesOf = (project) =>
   Array.isArray(project.category) ? project.category : [project.category];
 
-const Portfolio = ({ className = "" }) => {
+const Portfolio = ({ className = "", headingAs = "h2" }) => {
   const [category, setCategory] = useState("All");
   const root = useRef(null);
   const grid = useRef(null);
@@ -168,7 +168,7 @@ const Portfolio = ({ className = "" }) => {
           <div className="row">
             <div className="col-xl-12 col-lg-12">
               <div className="section-title text-center">
-                <SplitReveal as="h2" by="chars">
+                <SplitReveal as={headingAs} by="chars">
                   Travaux & Projets
                 </SplitReveal>
                 <Reveal delay={3}>

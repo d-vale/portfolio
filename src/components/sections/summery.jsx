@@ -23,7 +23,7 @@ const Summery = () => {
           <div className="col-lg-8">
             <Reveal delay={2} className="h-100">
               <div className="about-content-part about-bio h-100">
-                <SplitReveal as="h2" by="words" delay={0.3}>
+                <SplitReveal as="h1" by="words" delay={0.3}>
                   Bonjour, moi c'est Daniel
                 </SplitReveal>
                 <SplitReveal as="p" by="lines" delay={0.45}>

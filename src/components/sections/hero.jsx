@@ -24,7 +24,7 @@ const Hero = () => {
             <Reveal delay={2}>
               <div className="about-content-part hero-intro">
                 <p className="hero-kicker">Bonjour !</p>
-                <SplitReveal as="h2" by="words" delay={0.35}>
+                <SplitReveal as="h1" by="words" delay={0.35}>
                   Je suis Daniel Vale, passionné d'informatique et de
                   développement d'applications web.
                 </SplitReveal>

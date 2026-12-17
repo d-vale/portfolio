@@ -15,7 +15,7 @@ const Contact = () => {
                 <Reveal>
                   <p>Contact</p>
                 </Reveal>
-                <SplitReveal as="h2" by="chars">
+                <SplitReveal as="h1" by="chars">
                   Contactez-moi !
                 </SplitReveal>
               </div>

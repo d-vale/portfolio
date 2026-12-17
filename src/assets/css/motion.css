@@ -90,6 +90,37 @@ body {
   outline-offset: 3px;
 }
 
+/* Lien d'évitement : invisible jusqu'au focus clavier */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 2147483647;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--primary-color);
+  color: var(--on-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+  color: var(--on-primary);
+}
+
+/* Cible du lien d'évitement : pas de contour sur le conteneur entier */
+#main:focus {
+  outline: none;
+}
+
+/* Le header fixe ne doit pas masquer l'élément focalisé ou une ancre */
+html {
+  scroll-padding-top: 110px;
+}
+
 .menu-toggle:focus {
   border-color: var(--card-border);
 }
@@ -227,7 +258,7 @@ h3,
   letter-spacing: -0.02em;
 }
 
-.section-title h2 {
+.section-title h1, .section-title h2 {
   font-size: clamp(34px, 5.2vw, 68px);
   font-weight: 600;
   line-height: 1.05;
@@ -929,7 +960,7 @@ h3,
   color: var(--subtitle-color);
 }
 
-.about-content-part.hero-intro h2 {
+.about-content-part.hero-intro h1, .about-content-part.hero-intro h2 {
   font-size: clamp(29px, 3.5vw, 52px);
   font-weight: 500;
   line-height: 1.12;
@@ -983,7 +1014,7 @@ h3,
   }
 }
 
-.about-content-part-bottom h2 {
+.about-content-part-bottom h1, .about-content-part-bottom h2 {
   margin-bottom: 28px;
   font-size: 15px;
   font-weight: 500;
@@ -1138,7 +1169,7 @@ h3,
 }
 
 /* ===== 15. À PROPOS ===== */
-.about-bio h2 {
+.about-bio h1, .about-bio h2 {
   font-size: clamp(30px, 3.4vw, 48px);
   font-weight: 500;
   letter-spacing: -0.035em;
