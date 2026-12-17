@@ -34,7 +34,7 @@ const ContactOption = () => {
                             </div>
                             <h2>Email :</h2>
                             <p>
-                                <a href="mailto:dpv@bobst-immobilier.ch" data-umami-event="contact-email">dpv@bobst-immobilier.ch</a>
+                                <a href="mailto:daniel@dvale.ch" data-umami-event="contact-email">daniel@dvale.ch</a>
                             </p>
                         </div>
                     </Reveal>
