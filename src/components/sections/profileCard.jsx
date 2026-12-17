@@ -1,5 +1,6 @@
 "use client";
 import React, { useRef } from "react";
+import Image from "next/image";
 import { RiLinkedinFill, RiGithubLine } from "@remixicon/react";
 import TiltCard from "@/components/motion/TiltCard";
 import Magnetic from "@/components/motion/Magnetic";
@@ -45,11 +46,14 @@ const ProfileCard = () => {
     <TiltCard max={6}>
       <div ref={root} className="about-image-part">
         <div className="profile-photo">
-          <img
-            src="/images/about/profile-800.jpg"
+          <Image
+            src="/images/about/profile.jpg"
             alt="Portrait de Daniel Vale"
             width={800}
             height={1070}
+            sizes="(min-width: 1200px) 400px, (min-width: 992px) 33vw, 90vw"
+            fetchPriority="high"
+            loading="eager"
           />
         </div>
         <div className="profile-meta">

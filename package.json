@@ -5,8 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "prebuild": "node scripts/optimize-images.mjs",
     "start": "next start",
-    "deploy": "next build && node scripts/deploy.js"
+    "images": "node scripts/optimize-images.mjs",
+    "deploy": "npm run build && node scripts/deploy.js"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -21,6 +23,7 @@
   },
   "devDependencies": {
     "basic-ftp": "^6.2.3",
-    "dotenv": "^18.0.9"
+    "dotenv": "^18.0.9",
+    "sharp": "^0.35.6"
   }
 }

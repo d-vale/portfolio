@@ -1,5 +1,6 @@
 "use client";
 import React, { useRef } from "react";
+import Image from "next/image";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
@@ -148,7 +149,7 @@ const DistinctionCard = ({ year, title, institution, description, icon }) => {
       <div className="distinction-header">
         <div className="icon">
           {isImageIcon ? (
-            <img src={icon} alt="" style={{ width: "40px", height: "40px" }} />
+            <Image src={icon} alt="" width={40} height={40} style={{ objectFit: "contain" }} />
           ) : (
             React.createElement(icon)
           )}

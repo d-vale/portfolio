@@ -1,5 +1,6 @@
 "use client";
 import React, { useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { RiArrowRightUpLine } from "@remixicon/react";
 import Reveal from "@/components/motion/Reveal";
 import SplitReveal from "@/components/motion/SplitReveal";
@@ -228,13 +229,12 @@ const Card = ({ project, hidden }) => {
           style={color ? { "--project-color": color } : undefined}
         >
           <div className="project-image">
-            <img
+            <Image
               src={`/images/projects/thumbs/${slug}.jpg`}
               alt={`Aperçu du projet ${title}`}
               width={1200}
               height={780}
-              loading="lazy"
-              decoding="async"
+              sizes="(min-width: 1200px) 400px, (min-width: 992px) 30vw, (min-width: 768px) 50vw, 100vw"
             />
             <span className="details-btn" aria-hidden="true">
               <RiArrowRightUpLine />

@@ -36,3 +36,8 @@ next-env.d.ts
 
 # video files
 /public/video/*.mp4
+# variantes d'images générées au build (scripts/optimize-images.mjs)
+/public/_img/
+
+# sources lourdes non publiées (ex. vidéo 4K d'origine)
+/media-src/

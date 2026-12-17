@@ -1,5 +1,6 @@
 "use client";
 import React, { useRef } from "react";
+import Image from "next/image";
 import { RiBookLine } from "@remixicon/react";
 import Reveal from "@/components/motion/Reveal";
 import SplitReveal from "@/components/motion/SplitReveal";
@@ -113,9 +114,11 @@ const Card = ({ year, title, institution, icon }) => {
     <div className="resume-item">
       <div className="icon">
         {isImageIcon ? (
-          <img
+          <Image
             src={icon}
             alt=""
+            width={24}
+            height={24}
             style={{
               width: "24px",
               height: "24px",

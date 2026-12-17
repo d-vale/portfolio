@@ -266,7 +266,8 @@ export default function ProjectClient({ project, next }) {
               sizes="100vw"
               src={project.src}
               alt={project.title}
-              priority
+              fetchPriority="high"
+              loading="eager"
             />
           </div>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Image from "next/image";
 import { partnersData } from "@/utlits/data/partnersData";
 import VelocityMarquee from "@/components/motion/VelocityMarquee";
 
@@ -10,11 +11,13 @@ const PartnersMarquee = () => {
       <div className="company-list">
         <VelocityMarquee speed={45} className="partners-marquee">
           {partnersData.map((partner) => (
-            <img
+            <Image
               key={partner.name}
-              height={partner.height}
               src={partner.logo}
               alt={partner.name}
+              // Largeur d'affichage déduite du ratio réel du fichier
+              width={Math.round((partner.height * partner.ratio[0]) / partner.ratio[1])}
+              height={partner.height}
               className="partner-logo"
             />
           ))}
