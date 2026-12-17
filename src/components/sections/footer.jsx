@@ -1,6 +1,8 @@
 "use client";
 import React from "react";
 import VelocityMarquee from "@/components/motion/VelocityMarquee";
+import TransitionLink from "@/components/motion/TransitionLink";
+import { SOCIALS } from "@/utlits/data/site";
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -23,11 +25,7 @@ const Footer = () => {
               <div className="copyright-text">
                 <p suppressHydrationWarning>
                   Copyright @{year},{" "}
-                  <a
-                    href="https://www.linkedin.com/in/danielvale050403/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a href={SOCIALS.linkedin} target="_blank" rel="noopener noreferrer">
                     Daniel Vale
                   </a>{" "}
                   All Rights Reserved.
@@ -37,12 +35,11 @@ const Footer = () => {
             <div className="col-lg-6">
               <div className="copyright-text extra-copyright">
                 <p>
-                  Réalisé par{" "}
-                  <a
-                    href="https://www.linkedin.com/in/danielvale050403/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <TransitionLink href="/confidentialite/" label="Confidentialité">
+                    Confidentialité
+                  </TransitionLink>
+                  {" · "}Réalisé par{" "}
+                  <a href={SOCIALS.linkedin} target="_blank" rel="noopener noreferrer">
                     Daniel Vale
                   </a>
                 </p>

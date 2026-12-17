@@ -1,5 +1,6 @@
 "use client";
 import React, { useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { useMotion } from "@/components/motion/MotionProvider";
 
@@ -12,6 +13,13 @@ const Preloader = () => {
   const root = useRef(null);
   const count = useRef(null);
   const { setReady } = useMotion();
+  // L'intro complète (nom + compteur) ne se joue qu'en arrivant sur l'accueil.
+  // Ailleurs, seul le rideau reste : il couvre la page jusqu'à l'hydratation
+  // (sinon le contenu s'afficherait, puis disparaîtrait pour s'animer) et se
+  // lève aussitôt. Le composant vit dans le layout et n'est monté qu'une fois :
+  // une navigation ultérieure vers l'accueil ne rejoue rien.
+  const pathname = usePathname();
+  const [isHome] = useState(() => pathname === "/");
   const [done, setDone] = useState(false);
 
   useGSAP(
@@ -19,6 +27,17 @@ const Preloader = () => {
       if (prefersReducedMotion()) {
         setReady(true);
         setDone(true);
+        return;
+      }
+
+      if (!isHome) {
+        gsap
+          .timeline({ onComplete: () => setDone(true) })
+          .add(() => setReady(true))
+          .to(".pl__path--front", { attr: { d: BULGE }, duration: 0.35, ease: "power2.in" })
+          .to(".pl__path--front", { attr: { d: GONE }, duration: 0.45, ease: "power2.out" })
+          .to(".pl__path--back", { attr: { d: BULGE }, duration: 0.35, ease: "power2.in" }, 0.12)
+          .to(".pl__path--back", { attr: { d: GONE }, duration: 0.45, ease: "power2.out" }, ">");
         return;
       }
 
@@ -86,6 +105,7 @@ const Preloader = () => {
         <path className="pl__path pl__path--back" d={FULL} />
         <path className="pl__path pl__path--front" d={FULL} />
       </svg>
+      {isHome && (
       <div className="pl__content">
         <div className="pl__name">
           {NAME.split("").map((char, i) => (
@@ -104,6 +124,7 @@ const Preloader = () => {
           </span>
         </div>
       </div>
+      )}
     </div>
   );
 };

@@ -12,8 +12,15 @@ const ContactForm = () => {
         const form = e.target
         const data = new FormData(form)
         
-        // Ajouter un sujet par défaut
-        data.append('subject', 'Contact sur le portfolio')
+        // Champ piège rempli : un robot. On simule un succès sans rien envoyer.
+        if (data.get('_gotcha')) {
+            setStatus('Merci ! Votre message a été envoyé.')
+            form.reset()
+            return
+        }
+
+        // Objet de l'e-mail reçu (« _subject » est le nom attendu par Formspree)
+        data.append('_subject', 'Contact sur le portfolio')
 
         try {
             const response = await fetch('https://formspree.io/f/xqaylgje', {
@@ -27,6 +34,8 @@ const ContactForm = () => {
             if (response.ok) {
                 setStatus('Merci ! Votre message a été envoyé.')
                 form.reset()
+                // Statistiques (Umami) : uniquement si le script est chargé
+                window.umami?.track('contact-envoye')
             } else {
                 setStatus('Erreur lors de l\'envoi. Veuillez réessayer.')
             }
@@ -54,6 +63,12 @@ const ContactForm = () => {
                                     <input type="email" id="email" name="email" className="form-control" required autoComplete="email" />
                                     <div className="help-block with-errors"></div>
                                 </div>
+                            </div>
+                            {/* Anti-spam : champ invisible pour les humains, que les robots remplissent.
+                                Formspree rejette aussi tout envoi où « _gotcha » est rempli. */}
+                            <div className="form-honeypot" aria-hidden="true">
+                                <label htmlFor="website">Ne pas remplir ce champ</label>
+                                <input type="text" id="website" name="_gotcha" tabIndex={-1} autoComplete="off" />
                             </div>
                             <div className="col-md-12">
                                 <div className="form-group">

@@ -1,6 +1,7 @@
 "use client";
 import React, { useRef } from "react";
 import Image from "next/image";
+import { SOCIALS } from "@/utlits/data/site";
 import { RiLinkedinFill, RiGithubLine } from "@remixicon/react";
 import TiltCard from "@/components/motion/TiltCard";
 import Magnetic from "@/components/motion/Magnetic";
@@ -64,10 +65,11 @@ const ProfileCard = () => {
               <li>
                 <Magnetic strength={0.4}>
                   <a
-                    href="https://www.linkedin.com/in/danielvale050403/"
+                    href={SOCIALS.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
+                    data-umami-event="lien-linkedin"
                   >
                     <RiLinkedinFill size={20} />
                   </a>
@@ -76,10 +78,11 @@ const ProfileCard = () => {
               <li>
                 <Magnetic strength={0.4}>
                   <a
-                    href="https://github.com/d-vale"
+                    href={SOCIALS.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
+                    data-umami-event="lien-github"
                   >
                     <RiGithubLine size={20} />
                   </a>

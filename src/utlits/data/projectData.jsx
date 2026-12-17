@@ -110,8 +110,7 @@ export const projectsData = [
     ],
     category: ["Développement"],
     title: "CS50's Introduction to CS",
-    description: `Description
-    Le célèbre cours CS50 du Pr. David J. Malan est largement considéré comme l'une des meilleures introductions à l'informatique au monde. Curieux de consolider mes fondamentaux au-delà du programme HEIG-VD et d'expérimenter une autre approche pédagogique, je me suis lancé dans cette formation en parallèle de mon cursus régulier.
+    description: `Le célèbre cours CS50 du Pr. David J. Malan est largement considéré comme l'une des meilleures introductions à l'informatique au monde. Curieux de consolider mes fondamentaux au-delà du programme HEIG-VD et d'expérimenter une autre approche pédagogique, je me suis lancé dans cette formation en parallèle de mon cursus régulier.
 
     Programme et compétences
     CS50x couvre les piliers de l'informatique sur dix semaines, en passant délibérément du bas niveau vers le haut niveau pour donner une vision complète de la pile technique : abstraction et logique algorithmique avec Scratch, programmation système en C (pointeurs, gestion mémoire, structures de données), algorithmes classiques (tri, recherche, analyse de complexité), Python pour le code applicatif, SQL pour la manipulation de données, HTML/CSS/JavaScript pour le web, Flask pour les applications full-stack, et une introduction à la cybersécurité. Chaque semaine combine cours, exercices et un problem set qui force à appliquer les concepts dans un cas concret.

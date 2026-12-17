@@ -315,6 +315,9 @@ export default function ProjectClient({ project, next }) {
                               rel="noopener noreferrer"
                               className="project-link"
                               title={link.label}
+                              data-umami-event="projet-lien"
+                              data-umami-event-projet={project.slug}
+                              data-umami-event-type={link.type}
                             >
                               <div className="link-icon">
                                 <Icon size={24} />

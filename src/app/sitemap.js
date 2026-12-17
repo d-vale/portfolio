@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 
 // URL avec slash final : cohérent avec trailingSlash: true et les canonicals
 export default function sitemap() {
-  const pages = ["/", "/about/", "/works/", "/contact/"].map((path) => ({
+  const pages = ["/", "/about/", "/works/", "/contact/", "/confidentialite/"].map((path) => ({
     url: `${SITE_URL}${path}`,
   }));
 

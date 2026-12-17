@@ -1,7 +1,7 @@
 import TransitionLink from "@/components/motion/TransitionLink";
 
 export const metadata = {
-  title: "Page introuvable — Daniel Vale",
+  title: "Page introuvable",
   // Next ajoute déjà noindex ; pas de canonical vers « /_not-found/ »
   alternates: { canonical: null },
 };

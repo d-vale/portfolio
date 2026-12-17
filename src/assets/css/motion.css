@@ -1740,3 +1740,64 @@ html.theme-switching::view-transition-new(root) {
     scroll-behavior: auto !important;
   }
 }
+
+/* Anti-spam du formulaire : hors écran (pas display:none, que certains robots repèrent) */
+.form-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Page « Confidentialité » : texte long, largeur de lecture confortable */
+.legal-content {
+  max-width: 820px;
+  margin-inline: auto;
+}
+.legal-content h2 {
+  font-size: 24px;
+  margin: 40px 0 12px;
+}
+.legal-content p {
+  line-height: 1.75;
+}
+.legal-content a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal-content .legal-updated {
+  margin-top: 40px;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* Bloc « En bref » (page À propos) */
+.at-a-glance__list {
+  margin: 24px 0 0;
+}
+.at-a-glance__row {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) 1fr;
+  gap: 8px 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--card-border);
+}
+.at-a-glance__row dt {
+  font-weight: 500;
+  color: var(--main-color);
+}
+.at-a-glance__row dd {
+  margin: 0;
+  color: var(--heading-color);
+}
+.at-a-glance .hero-btns {
+  margin-top: 28px;
+}
+@media (max-width: 575px) {
+  .at-a-glance__row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

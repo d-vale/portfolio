@@ -23,7 +23,7 @@ const ContactOption = () => {
                             </div>
                             <h2>Téléphone :</h2>
                             <p>
-                                <a href="tel:+41796695062">+41 79 669 50 62</a>
+                                <a href="tel:+41796695062" data-umami-event="contact-telephone">+41 79 669 50 62</a>
                             </p>
                         </div>
                     </Reveal>
@@ -34,7 +34,7 @@ const ContactOption = () => {
                             </div>
                             <h2>Email :</h2>
                             <p>
-                                <a href="mailto:dpv@bobst-immobilier.ch">dpv@bobst-immobilier.ch</a>
+                                <a href="mailto:dpv@bobst-immobilier.ch" data-umami-event="contact-email">dpv@bobst-immobilier.ch</a>
                             </p>
                         </div>
                     </Reveal>

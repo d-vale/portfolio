@@ -25,8 +25,8 @@ const Hero = () => {
               <div className="about-content-part hero-intro">
                 <p className="hero-kicker">Bonjour !</p>
                 <SplitReveal as="h1" by="words" delay={0.35}>
-                  Je suis Daniel Vale, passionné d'informatique et de
-                  développement d'applications web.
+                  Je suis Daniel Vale, Software Engineer en Suisse romande,
+                  passionné par le développement d'applications web.
                 </SplitReveal>
                 <div className="adress-field">
                   <ul>
@@ -43,6 +43,7 @@ const Hero = () => {
                       className="theme-btn"
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-umami-event="cv-telechargement"
                     >
                       Télécharger mon CV{" "}
                       <i>
