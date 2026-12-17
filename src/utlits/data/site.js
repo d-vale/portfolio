@@ -20,7 +20,7 @@ export const SOCIALS = {
 
 // Identifiant du site dans Umami Cloud (Réglages > Sites web > Modifier).
 // Vide : aucun script de statistiques n'est chargé.
-export const UMAMI_WEBSITE_ID = "";
+export const UMAMI_WEBSITE_ID = "95e83a7e-02e1-49b0-98b1-d0f974493ae6";
 
 // Image de partage par défaut (app/opengraph-image.js). Une page qui définit
 // son propre `openGraph` perd celle du layout : on la remet explicitement.
