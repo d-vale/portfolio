@@ -1772,32 +1772,3 @@ html.theme-switching::view-transition-new(root) {
   font-size: 14px;
   opacity: 0.7;
 }
-
-/* Bloc « En bref » (page À propos) */
-.at-a-glance__list {
-  margin: 24px 0 0;
-}
-.at-a-glance__row {
-  display: grid;
-  grid-template-columns: minmax(140px, 220px) 1fr;
-  gap: 8px 24px;
-  padding: 14px 0;
-  border-top: 1px solid var(--card-border);
-}
-.at-a-glance__row dt {
-  font-weight: 500;
-  color: var(--main-color);
-}
-.at-a-glance__row dd {
-  margin: 0;
-  color: var(--heading-color);
-}
-.at-a-glance .hero-btns {
-  margin-top: 28px;
-}
-@media (max-width: 575px) {
-  .at-a-glance__row {
-    grid-template-columns: 1fr;
-    gap: 2px;
-  }
-}

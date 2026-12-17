@@ -1,7 +1,6 @@
 import React from 'react'
 import { pageMetadata } from '@/utlits/data/site'
 import Summery from '@/components/sections/summery'
-import AtAGlance from '@/components/sections/atAGlance'
 import Resume from '@/components/sections/resume'
 import Distinctions from '@/components/sections/distinctions'
 
@@ -16,7 +15,6 @@ const About = () => {
     return (
         <>
             <Summery />
-            <AtAGlance />
             <Resume />
             <Distinctions />
            
