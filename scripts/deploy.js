@@ -1,6 +1,7 @@
 const ftp = require("basic-ftp");
 const path = require("path");
 const fs = require("fs");
+const os = require("os");
 require("dotenv").config();
 
 // Usage :
@@ -24,7 +25,32 @@ const PROTECTED = [
     /^\.infomaniak/, // page de maintenance Infomaniak
 ];
 
-const localRoot = path.join(__dirname, "../out");
+const outRoot = path.join(__dirname, "../out");
+const buildIdFile = path.join(__dirname, "../.next/BUILD_ID");
+
+const listFiles = (dir) =>
+    fs
+        .readdirSync(dir, { recursive: true, withFileTypes: true })
+        .filter((e) => e.isFile() && e.name !== ".DS_Store")
+        .map((e) => path.relative(dir, path.join(e.parentPath, e.name)))
+        .sort();
+
+// Le projet vit dans OneDrive, qui peut remplacer out/ en plein envoi (et renommer
+// le build en « out 2 »). On envoie donc une copie figée, hors de OneDrive, après
+// avoir vérifié qu'elle est complète et correspond au dernier build.
+function snapshot(dest) {
+    const buildId = fs.readFileSync(buildIdFile, "utf8").trim();
+    const expected = listFiles(outRoot);
+    fs.cpSync(outRoot, dest, { recursive: true });
+    const copied = listFiles(dest);
+    const complete =
+        fs.existsSync(path.join(dest, "index.html")) &&
+        fs.existsSync(path.join(dest, "_next/static", buildId)) &&
+        copied.join("\n") === expected.join("\n");
+    if (!complete) {
+        throw new Error("out/ est incomplet ou ne correspond pas au dernier build (conflit OneDrive ?). Relancez npm run deploy.");
+    }
+}
 
 async function deploy() {
     const { FTP_HOST, FTP_USER, FTP_PASSWORD, FTP_REMOTE_PATH } = process.env;
@@ -32,15 +58,17 @@ async function deploy() {
         console.error("❌ Variables FTP_HOST, FTP_USER, FTP_PASSWORD et FTP_REMOTE_PATH requises dans .env");
         process.exit(1);
     }
-    if (!fs.existsSync(localRoot)) {
+    if (!fs.existsSync(outRoot)) {
         console.error("❌ Dossier out/ introuvable : lancez d'abord le build.");
         process.exit(1);
     }
 
     const client = new ftp.Client();
     client.ftp.verbose = false;
+    const localRoot = fs.mkdtempSync(path.join(os.tmpdir(), "portfolio-deploy-"));
 
     try {
+        snapshot(localRoot);
         console.log("🚀 Déploiement sur Infomaniak");
         console.log(`📡 ${FTP_HOST} → ${FTP_REMOTE_PATH} (${INSECURE ? "FTP en clair ⚠️" : "FTPS chiffré"})\n`);
 
@@ -73,6 +101,7 @@ async function deploy() {
         process.exitCode = 1;
     } finally {
         client.close();
+        fs.rmSync(localRoot, { recursive: true, force: true });
     }
 }
 
